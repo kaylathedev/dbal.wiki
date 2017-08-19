@@ -1,0 +1,80 @@
+If you want to create a new database driver, then you must create a new class, and extend `AbstractDatabase`.
+
+Your class must implement the following methods.
+
+## Create
+```php
+public function create($table, array $fields)
+```
+
+This method does not return anything.
+
+This will insert a new record into the database.
+
+The `$fields` argument is an associative array, where each "key and value" corresponds to each "field and value".
+
+## Update
+```php
+public function update($table, array $fields, Condition $criteria = null)
+```
+This method does not return anything.
+
+This will update any records that match the criteria.
+
+The `$fields` argument is an associative array, where each "key and value" corresponds to each "field and value".
+
+## Delete
+```php
+public function delete($table, Condition $criteria = null)
+```
+This method does not return anything.
+
+Any data that matches the criteria MUST be deleted.
+
+## Find
+```php
+public function find($table, Condition $criteria = null, array $extras = null)
+```
+Returns either a record or `null`.
+
+This will find the first record that matches the criteria. Any subsequent records must be ignored.
+
+The `$parameters` argument is a way for your users to pass extra data to your class. You can do whatever you want with it.
+
+## Find (w/ limit)
+```php
+public function findWithLimit($table, $limit, Condition $criteria = null, array $extras = null)
+```
+Returns an `array` of records.
+
+This will find all records that match the criteria. The number of records being returned MUST NOT exceed the limit. That array will then be returned.
+
+The `$parameters` argument is a way for your users to pass extra data to your class. You can do whatever you want with it.
+
+## Find All
+```php
+public function findAll($table, Condition $criteria = null, array $extras = null)
+```
+Returns an `array` of records.
+
+This will find all records that match the criteria.
+
+The `$parameters` argument is a way for your users to pass extra data to your class. You can do whatever you want with it.
+
+## Count
+```php
+public function count($table, Condition $criteria = null, array $extras = null)
+```
+Returns an integer
+
+This will return the number of records that match the criteria.
+
+## Has
+```php
+public function has($table, Condition $criteria = null, array $extras = null)
+```
+Returns `true` or `false`
+
+This will return true, only if there is a record that matches the criteria.
+
+## Last ID Created
